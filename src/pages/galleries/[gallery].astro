@@ -1,0 +1,15 @@
+---
+export function getStaticPaths() {
+  return [
+    { params: { gallery: 'weddings-engagements' }, props: { title: 'Weddings & Engagements', description: 'PLACEHOLDER' } },
+    { params: { gallery: 'bumps-babies' }, props: { title: 'Bumps & Babies', description: 'PLACEHOLDER' } },
+    { params: { gallery: 'children-families' }, props: { title: 'Children & Families', description: 'PLACEHOLDER' } },
+    { params: { gallery: 'birthdays-cake-smash'}, props: { title: 'Birthdays & Cake Smash', description: 'PLACEHOLDER' } },
+  ];
+}
+
+const { gallery } = Astro.params;
+const { title, description } = Astro.props;
+---
+
+<div>This is the {gallery} page. The official title is {title}. More info about this gallery: {description}</div>
