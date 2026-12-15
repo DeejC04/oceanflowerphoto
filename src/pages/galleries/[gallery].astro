@@ -1,4 +1,6 @@
 ---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+
 export function getStaticPaths() {
   return [
     { params: { gallery: 'weddings-engagements' }, props: { title: 'Weddings & Engagements', description: 'PLACEHOLDER' } },
@@ -10,6 +12,8 @@ export function getStaticPaths() {
 
 const { gallery } = Astro.params;
 const { title, description } = Astro.props;
----
 
-<div>This is the {gallery} page. The official title is {title}. More info about this gallery: {description}</div>
+---
+<BaseLayout pageTitle={title}>
+  <div>This is the {gallery} page. The official title is {title}. More info about this gallery: {description}</div>
+</BaseLayout>
