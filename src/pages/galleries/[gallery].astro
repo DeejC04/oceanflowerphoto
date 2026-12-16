@@ -1,5 +1,7 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
+import { Image } from 'astro:assets';
+import type { ImageMetadata } from 'astro';
 
 export function getStaticPaths() {
   return [
@@ -12,8 +14,11 @@ export function getStaticPaths() {
 
 const { gallery } = Astro.params;
 const { title, description } = Astro.props;
-
+const images = import.meta.glob<{ default: ImageMetadata }>('/src/assets/*/*.{jpeg,jpg,png,gif}');
+console.log(Object.values(images)[0]);
+const galleryImages = Object.entries(images).filter(([path]) => path.includes(`/${gallery}/`));
 ---
 <BaseLayout pageTitle={title}>
   <div>This is the {gallery} page. The official title is {title}. More info about this gallery: {description}</div>
+  {galleryImages.map(([path, loadImage]) => <Image src={loadImage()} alt={`Image from ${path}`} />)}
 </BaseLayout>

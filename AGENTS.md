@@ -37,7 +37,7 @@ Portfolio gallery site for Ocean Flower Photography (a photographer's business).
 
 ## Project conventions
 - Galleries: `src/pages/galleries/[gallery].astro`. The list of galleries is in its `getStaticPaths()`.
-- Photos: `src/images/<gallery-slug>/`, named `01-description.jpg`. The number sets the order, and the name becomes the default alt text.
+- Photos: `src/assets/<gallery-slug>/`, named `01-description.jpg`. The number sets the order, and the name becomes the default alt text.
 - Styling: plain CSS in component `<style>` blocks. No Tailwind (for now).
 - Match the existing code style (single quotes).
 
