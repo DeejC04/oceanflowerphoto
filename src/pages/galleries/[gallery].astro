@@ -15,7 +15,6 @@ export function getStaticPaths() {
 const { gallery } = Astro.params;
 const { title, description } = Astro.props;
 const images = import.meta.glob<{ default: ImageMetadata }>('/src/assets/*/*.{jpeg,jpg,png,gif}');
-console.log(Object.values(images)[0]);
 const galleryImages = Object.entries(images).filter(([path]) => path.includes(`/${gallery}/`));
 ---
 <BaseLayout pageTitle={title}>
