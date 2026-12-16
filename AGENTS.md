@@ -20,3 +20,31 @@ Consult these guides before working on related tasks:
 - [Adding or managing content](https://docs.astro.build/en/guides/content-collections/)
 - [Adding styles or using Tailwind](https://docs.astro.build/en/guides/styling/)
 - [Supporting multiple languages](https://docs.astro.build/en/guides/internationalization/)
+
+## Project
+Portfolio gallery site for Ocean Flower Photography (a photographer's business). Read `spec.md` before planning any task. If a request conflicts with the spec, stop and ask.
+
+## Commands
+- Build (the "done" check): `npm run build`. It must pass before you say a task is done. Show me the output.
+- Dev server: `astro dev --background` (see above)
+
+## How we work
+- One small task per session, on its own branch. Don't commit or push. I review the diff and commit.
+- Follow the patterns in the official Astro docs. Search the astro-docs MCP before using any Astro API you're unsure of.
+- No new dependencies without asking first: name the package and why.
+- Keep code simple enough for me to explain every line. No abstractions for one-time use.
+- Don't swallow errors. Let them throw.
+
+## Project conventions
+- Galleries: `src/pages/galleries/[gallery].astro`. The list of galleries is in its `getStaticPaths()`.
+- Photos: `src/images/<gallery-slug>/`, named `01-description.jpg`. The number sets the order, and the name becomes the default alt text.
+- Styling: plain CSS in component `<style>` blocks. No Tailwind (for now).
+- Match the existing code style (single quotes).
+
+## Design rules
+- No gradients, glassmorphism, emoji, icon feature cards or marketing words.
+- Fonts and colors: not chosen yet. Ask before picking any; use system defaults until then.
+- Never write copy. Use `PLACEHOLDER` text.
+
+## Gotchas
+- Header nav links are hand-written for now, so gallery slugs live in two places: the header and `getStaticPaths()`. If you add or rename a gallery, update both. We may later replace the hand-written links (for example, generating them from a shared gallery list). Don't make that change unless asked.
