@@ -30,7 +30,7 @@ Portfolio gallery site for Ocean Flower Photography (a photographer's business).
 - Dev server: `astro dev --background` (see above)
 
 ## How we work
-- One small task per session, on its own branch. Don't commit or push. I review the diff and commit.
+- One small, related group of tasks per branch (one commit per task). Don't commit or push. I review the diff and commit.
 - Follow the patterns in the official Astro docs. Search the astro-docs MCP before using any Astro API you're unsure of.
 - No new dependencies without asking first: name the package and why.
 - Keep code simple enough for me to explain every line. No abstractions for one-time use.
