@@ -25,7 +25,8 @@ Consult these guides before working on related tasks:
 Portfolio gallery site for Ocean Flower Photography (a photographer's business). Read `spec.md` before planning any task. If a request conflicts with the spec, stop and ask.
 
 ## Commands
-- Build (the "done" check): `npm run build`. It must pass before you say a task is done. Show me the output.
+- Build (the "done" check): `npm run build`. Run it after every change; it must pass before you say a task is done. Show me the output.
+- Tests: none yet. Once they exist, run them too and show the output.
 - Dev server: `astro dev --background` (see above)
 
 ## How we work
@@ -33,7 +34,17 @@ Portfolio gallery site for Ocean Flower Photography (a photographer's business).
 - Follow the patterns in the official Astro docs. Search the astro-docs MCP before using any Astro API you're unsure of.
 - No new dependencies without asking first: name the package and why.
 - Keep code simple enough for me to explain every line. No abstractions for one-time use.
-- Don't swallow errors. Let them throw.
+- Don't swallow errors. Let them throw. Bad data (a missing image, an unknown slug) should fail the build loudly, not render a broken page.
+- Correctness and clarity over speed. Prefer simple, well-known patterns over clever ones.
+- Don't guess. If a requirement is ambiguous, ask. If you assume something, say so explicitly.
+- Explain the reasoning behind any non-trivial decision.
+- If you're unsure code is right, don't present it as done. Say what you're unsure about and what the risks or alternatives are.
+- No emoji anywhere: code, commit messages, or replies.
+- Never commit secrets (`.env` files, API keys, tokens). If a future feature needs a key, it goes in environment variables, never in the repo.
+
+## Debugging
+- Before changing code for a visual or CSS bug, confirm which version I'm looking at (local dev server, `astro preview`, a Netlify deploy preview, or the live site) and that it has the latest code. Many "bugs" are a stale build or the wrong URL.
+- When working with loaded data (glob results, and later any API or CMS), log and check the first few items before building on them: right files, right fields, nothing missing or mangled.
 
 ## Project conventions
 - Galleries: `src/pages/galleries/[gallery].astro`. The list of galleries is in its `getStaticPaths()`.
