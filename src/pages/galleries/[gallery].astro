@@ -31,13 +31,34 @@ const getImageInfo = async (path: string, loadImage: () => Promise<{ default: Im
 };
 
 const imageInfo = await Promise.all(galleryImages.map(([path, loadImage]) => getImageInfo(path, loadImage)));
-
 ---
 <BaseLayout pageTitle={title}>
   <div class="photoGridWrapper">
   {imageInfo.map(({ metadata, altText, orientation, largeImageSrc }) => <a href={largeImageSrc} class={`${orientation}`}><Image src={metadata} alt={altText}/></a>)}
   </div>
+  <dialog>
+    <form method="dialog">
+      <button aria-label="Close image">&times;</button>
+    </form>
+    <img />
+  </dialog>
 </BaseLayout>
+
+<script>
+  const dialog = document.querySelector('dialog');
+  const dialogImg = document.querySelector<HTMLImageElement>('dialog img');
+  const links = Array.from(document.querySelectorAll('.photoGridWrapper a'));
+
+  links.forEach((link) => link.addEventListener('click', (event) => {
+    event.preventDefault();
+    const src = link.getAttribute('href');
+    const alt = link.querySelector('img').alt;
+    dialogImg.src = src;
+    dialogImg.alt = alt;
+    dialog?.showModal()
+  }));
+
+</script>
 
 <style>
   .photoGridWrapper {
