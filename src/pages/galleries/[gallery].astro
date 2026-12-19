@@ -35,7 +35,7 @@ const imageInfo = await Promise.all(galleryImages.map(([path, loadImage]) => get
 ---
 <BaseLayout pageTitle={title}>
   <div class="photoGridWrapper">
-  {imageInfo.map(({ metadata, altText, orientation }) => <Image src={metadata} alt={altText} class={`${orientation}`} />)}
+  {imageInfo.map(({ metadata, altText, orientation, largeImageSrc }) => <a href={largeImageSrc} class={`${orientation}`}><Image src={metadata} alt={altText}/></a>)}
   </div>
 </BaseLayout>
 
@@ -62,6 +62,12 @@ const imageInfo = await Promise.all(galleryImages.map(([path, loadImage]) => get
     .photoGridWrapper img {
       height: 100%;
       object-fit: cover;
+    }
+
+    .photoGridWrapper a {
+      height: 100%;
+      width: 100%;
+      min-width: 0;
     }
 
     .photoGridWrapper .landscape {
