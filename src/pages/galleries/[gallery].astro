@@ -37,6 +37,8 @@ const imageInfo = await Promise.all(galleryImages.map(([path, loadImage]) => get
   {imageInfo.map(({ metadata, altText, orientation, largeImageSrc }) => <a href={largeImageSrc} class={`${orientation}`}><Image src={metadata} alt={altText}/></a>)}
   </div>
   <dialog>
+    <button aria-label="previous" id="prevButton">&lt;</button>
+    <button aria-label="next" id="nextButton">&gt;</button>
     <form method="dialog">
       <button aria-label="Close image">&times;</button>
     </form>
@@ -48,16 +50,40 @@ const imageInfo = await Promise.all(galleryImages.map(([path, loadImage]) => get
   const dialog = document.querySelector('dialog');
   const dialogImg = document.querySelector<HTMLImageElement>('dialog img');
   const links = Array.from(document.querySelectorAll('.photoGridWrapper a'));
-
-  links.forEach((link) => link.addEventListener('click', (event) => {
+  const prevButton = document.getElementById("prevButton");
+  const nextButton = document.getElementById("nextButton");
+  let currentPhotoIndex = 0;
+  
+  links.forEach((link, idx) => link.addEventListener('click', (event) => {
     event.preventDefault();
-    const src = link.getAttribute('href');
-    const alt = link.querySelector('img').alt;
-    dialogImg.src = src;
-    dialogImg.alt = alt;
-    dialog?.showModal()
+    showPhoto(idx);
+    dialog?.showModal();
   }));
 
+
+function showPhoto(indexToShow: number) {
+  if (indexToShow >= links.length) {
+    indexToShow = 0;
+  } else if (indexToShow < 0) {
+    indexToShow = links.length - 1;
+  }
+
+  currentPhotoIndex = indexToShow;
+  const wantedPhotoLink = links[currentPhotoIndex];
+  const newSrc = wantedPhotoLink.getAttribute('href');
+  const newAlt = wantedPhotoLink.querySelector('img').alt;
+  
+  dialogImg.src = newSrc;
+  dialogImg.alt = newAlt;
+}
+
+nextButton.addEventListener('click', (event) => {
+  showPhoto(currentPhotoIndex + 1);
+  })
+
+prevButton.addEventListener('click', (event) => {
+  showPhoto(currentPhotoIndex - 1);
+  })
 </script>
 
 <style>
