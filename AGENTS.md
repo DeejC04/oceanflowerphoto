@@ -54,7 +54,7 @@ Portfolio gallery site for Ocean Flower Photography (a photographer's business).
 
 ## Design rules
 - No gradients, glassmorphism, emoji, icon feature cards or marketing words.
-- Fonts and colors: not chosen yet. Ask before picking any; use system defaults until then.
+- Fonts: chosen for now (Cormorant Garamond for the logo and headings, Inter for body text and nav); may still change. Colors: not chosen yet. Ask before picking or changing either; use system default colors until then.
 - Never write copy. Use `PLACEHOLDER` text.
 
 ## Gotchas
