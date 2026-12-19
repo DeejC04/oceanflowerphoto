@@ -1,9 +1,9 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
-import { Image } from 'astro:assets';
+import { Image, getImage } from 'astro:assets';
 import type { ImageMetadata } from 'astro';
 import { altTxtFromPath } from '../../utils/altTxtFromPath.ts';
-
+ 
 export function getStaticPaths() {
   return [
     { params: { gallery: 'weddings-engagements' }, props: { title: 'Weddings & Engagements', description: 'PLACEHOLDER' } },
@@ -19,16 +19,19 @@ const images = import.meta.glob<{ default: ImageMetadata }>('/src/assets/*/*.{jp
 const galleryImages = Object.entries(images).filter(([path]) => path.includes(`/${gallery}/`))
   .sort(([pathA], [pathB]) => pathA.localeCompare(pathB));
 
-const getImageInfo = async (path: string, galleryLoader: () => Promise<{ default: ImageMetadata }>) => {
-  const response = await galleryLoader();
+const getImageInfo = async (path: string, loadImage: () => Promise<{ default: ImageMetadata }>) => {
+  const response = await loadImage();
+  const largeImageInfo = await getImage({ src: response.default });
   return {
     metadata: response.default,
     altText: altTxtFromPath(path),
-    orientation: response.default.width > response.default.height ? 'landscape' : 'portrait'
+    orientation: response.default.width > response.default.height ? 'landscape' : 'portrait',
+    largeImageSrc: largeImageInfo.src
   };
 };
 
 const imageInfo = await Promise.all(galleryImages.map(([path, loadImage]) => getImageInfo(path, loadImage)));
+
 ---
 <BaseLayout pageTitle={title}>
   <div class="photoGridWrapper">
