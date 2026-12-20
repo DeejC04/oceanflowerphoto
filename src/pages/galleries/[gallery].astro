@@ -3,7 +3,7 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
 import { Image, getImage } from 'astro:assets';
 import type { ImageMetadata } from 'astro';
 import { altTxtFromPath } from '../../utils/altTxtFromPath.ts';
- 
+
 export function getStaticPaths() {
   return [
     { params: { gallery: 'weddings-engagements' }, props: { title: 'Weddings & Engagements', description: 'PLACEHOLDER' } },
@@ -34,18 +34,18 @@ const imageInfo = await Promise.all(galleryImages.map(([path, loadImage]) => get
 ---
 <BaseLayout pageTitle={title}>
   <div class="photoGridWrapper">
-  {imageInfo.map(({ metadata, altText, orientation, largeImageSrc }) => <a href={largeImageSrc} class={`${orientation}`}><Image  src={metadata} alt={altText}/></a>)}
+    {imageInfo.map(({ metadata, altText, orientation, largeImageSrc }) => <a href={largeImageSrc} class={`${orientation}`}><Image  src={metadata} alt={altText}/></a>)}
   </div>
   <dialog>
     <div class="dialogItemContainer">
-    <form method="dialog">
-      <button aria-label="Close image" class="closeButton" >&times;</button>
-    </form>
-    <img />
-    <div id="buttonContainer">
-      <button aria-label="previous" id="prevButton">&lt;</button>
-      <button aria-label="next" id="nextButton">&gt;</button>
-    </div>
+      <form method="dialog">
+        <button aria-label="Close image" class="closeButton" >&times;</button>
+      </form>
+      <img />
+      <div id="buttonContainer">
+        <button aria-label="previous" id="prevButton">&lt;</button>
+        <button aria-label="next" id="nextButton">&gt;</button>
+      </div>
     </div>
   </dialog>
 </BaseLayout>
@@ -57,7 +57,7 @@ const imageInfo = await Promise.all(galleryImages.map(([path, loadImage]) => get
   const prevButton = document.getElementById("prevButton");
   const nextButton = document.getElementById("nextButton");
   let currentPhotoIndex = 0;
-  
+
   links.forEach((link, idx) => link.addEventListener('click', (event) => {
     event.preventDefault();
     showPhoto(idx);
@@ -65,39 +65,39 @@ const imageInfo = await Promise.all(galleryImages.map(([path, loadImage]) => get
   }));
 
 
-function showPhoto(indexToShow: number) {
-  if (indexToShow >= links.length) {
-    indexToShow = 0;
-  } else if (indexToShow < 0) {
-    indexToShow = links.length - 1;
+  function showPhoto(indexToShow: number) {
+    if (indexToShow >= links.length) {
+      indexToShow = 0;
+    } else if (indexToShow < 0) {
+      indexToShow = links.length - 1;
+    }
+
+    currentPhotoIndex = indexToShow;
+    const wantedPhotoLink = links[currentPhotoIndex];
+    const newSrc = wantedPhotoLink.getAttribute('href');
+    const newAlt = wantedPhotoLink.querySelector('img').alt;
+
+    dialogImg.src = newSrc;
+    dialogImg.alt = newAlt;
   }
 
-  currentPhotoIndex = indexToShow;
-  const wantedPhotoLink = links[currentPhotoIndex];
-  const newSrc = wantedPhotoLink.getAttribute('href');
-  const newAlt = wantedPhotoLink.querySelector('img').alt;
-  
-  dialogImg.src = newSrc;
-  dialogImg.alt = newAlt;
-}
-
-nextButton.addEventListener('click', (event) => {
-  showPhoto(currentPhotoIndex + 1);
-  })
-
-prevButton.addEventListener('click', (event) => {
-  showPhoto(currentPhotoIndex - 1);
-  })
-
-dialog.addEventListener('keydown', (event) => {
-  if (event.key === 'ArrowRight') {
-    event.preventDefault();
+  nextButton.addEventListener('click', (event) => {
     showPhoto(currentPhotoIndex + 1);
-  } else if (event.key === 'ArrowLeft') {
-    event.preventDefault();
+  })
+
+  prevButton.addEventListener('click', (event) => {
     showPhoto(currentPhotoIndex - 1);
-  }
-});
+  })
+
+  dialog.addEventListener('keydown', (event) => {
+    if (event.key === 'ArrowRight') {
+      event.preventDefault();
+      showPhoto(currentPhotoIndex + 1);
+    } else if (event.key === 'ArrowLeft') {
+      event.preventDefault();
+      showPhoto(currentPhotoIndex - 1);
+    }
+  });
 </script>
 
 <style>

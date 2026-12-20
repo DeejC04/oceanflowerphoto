@@ -1,9 +1,90 @@
 ---
 
 ---
+<header>
+  <a href="/" class="home-link">Ocean Flower Photography</a>
+  <nav>
+    <ul class="nav-outer-list">
+      <li class="galleries-item"><button class="galleries-button" type="button">Galleries</button>
+        <ul class="galleries-inner-list">
+          <li><a href="/galleries/weddings-engagements" class="nav-link">Weddings & Engagements</a></li>
+          <li><a href="/galleries/bumps-babies" class="nav-link">Bumps & Babies</a></li>
+          <li><a href="/galleries/children-families" class="nav-link">Children & Families</a></li>
+          <li><a href="/galleries/birthdays-cake-smash" class="nav-link">Birthdays & Cake Smash</a></li>
+        </ul>
+      </li>
+      <li><a href="/about" class="nav-link">About</a></li>
+      <li><a href="/pricing" class="nav-link">Pricing</a></li>
+      <li><a href="/contact" class="nav-link">Contact</a></li>
+    </ul>
+  </nav>
+</header>
 
-<a href="/">Home</a>
-<a href="/galleries/weddings-engagements">Weddings & Engagements</a>
-<a href="/galleries/bumps-babies">Bumps & Babies</a>
-<a href="/galleries/children-families">Children & Families</a>
-<a href="/galleries/birthdays-cake-smash">Birthdays & Cake Smash</a>
+<style>
+  header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding-inline: 16px;
+    max-width: 1500px;
+    margin-inline: auto;
+    min-height: 64px;
+  }
+
+  a {
+    text-decoration: none;
+    color: inherit;
+  }
+
+  .home-link {
+    font-family: var(--font-cormorant-garamond);
+    font-size: 24px;
+  }
+
+  .nav-link {
+    font-family: var(--font-inter);
+    font-size: 16px;
+    text-transform: uppercase;
+  }
+
+  ul {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+  }
+
+  .nav-outer-list {
+    display: flex;
+    gap: 32px;
+  }
+
+  .galleries-button {
+    text-transform: uppercase;
+    font-family: inherit;
+    font-size: 16px;
+    background: none;
+    border: none;
+    padding: 0;
+    color: inherit;
+    cursor: pointer;
+  }
+
+  .galleries-inner-list {
+    display: none;
+    position: absolute;
+    top: 100%;
+    left: 0;
+    padding-top: 8px;
+    white-space: nowrap;
+    background-color: white;
+  }
+
+  .galleries-item {
+    position: relative;
+  }
+
+  .galleries-item:hover .galleries-inner-list,
+  .galleries-item:focus-within .galleries-inner-list {
+    display: block;
+  }
+</style>
