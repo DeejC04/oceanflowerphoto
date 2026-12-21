@@ -33,6 +33,7 @@ const getImageInfo = async (path: string, loadImage: () => Promise<{ default: Im
 const imageInfo = await Promise.all(galleryImages.map(([path, loadImage]) => getImageInfo(path, loadImage)));
 ---
 <BaseLayout pageTitle={title}>
+  <h1>{title}</h1>
   <div class="photoGridWrapper">
     {imageInfo.map(({ metadata, altText, orientation, largeImageSrc }) => <a href={largeImageSrc} class={`${orientation}`}><Image  src={metadata} alt={altText}/></a>)}
   </div>
