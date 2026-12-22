@@ -1,7 +1,11 @@
 ---
+interface Props {
+  homePage?: boolean;
+}
 
+const { homePage } = Astro.props;
 ---
-<header>
+<header class:list={{ homePage }}>
   <a href="/" class="home-link">Ocean Flower Photography</a>
   <nav>
     <ul class="nav-outer-list">
@@ -29,6 +33,15 @@
     max-width: 1500px;
     margin-inline: auto;
     min-height: 64px;
+    padding-top: 24px;
+  }
+
+  .homePage {
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    color: white;
   }
 
   a {
@@ -38,12 +51,12 @@
 
   .home-link {
     font-family: var(--font-cormorant-garamond);
-    font-size: 24px;
+    font-size: 32px;
   }
 
   .nav-link {
     font-family: var(--font-inter);
-    font-size: 16px;
+    font-size: 24px;
     text-transform: uppercase;
   }
 
@@ -61,7 +74,7 @@
   .galleries-button {
     text-transform: uppercase;
     font-family: inherit;
-    font-size: 16px;
+    font-size: 24px;
     background: none;
     border: none;
     padding: 0;
@@ -77,6 +90,7 @@
     padding-top: 8px;
     white-space: nowrap;
     background-color: white;
+    color: black;
   }
 
   .galleries-item {

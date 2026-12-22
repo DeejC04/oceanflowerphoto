@@ -1,8 +1,76 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
-const pageTitle = 'Home Page';
+import heroImage from '../assets/photos/home/hero-placeholder.jpg';
+import { Image } from 'astro:assets';
+import PhotoGrid from '../components/PhotoGrid.astro';
+
+const homePage = true;
+const pageTitle = 'Ocean Flower Photography';
 ---
 
-<BaseLayout pageTitle={pageTitle}>
-
+<BaseLayout pageTitle={pageTitle} homePage={homePage}>
+  <Image src={heroImage} class="heroImage" alt="Placeholder hero image" priority />
+  <div class="page-title">
+    <h1>Kristie Cabral</h1>
+    <p>PLACEHOLDER</p>
+  </div>
+  <section class="featured-work">
+    <PhotoGrid folder="home-showcase"/>
+  </section>
 </BaseLayout>
+
+<style>
+  .heroImage {
+    width: 100%;
+    height: auto;
+    aspect-ratio: 4 / 3;
+    max-height: 100vh;
+    display: block;
+    object-fit: cover;
+    object-position: 50% 25%;
+  }
+
+  .page-title {
+    padding-inline: 16px;
+    text-align: center;
+  }
+
+  a.img-gal-link{
+    text-decoration: none;
+    color:inherit;
+  }
+
+  .img-gal-link img {
+    display: block;
+    width: 100%;
+    height: auto;
+  }
+
+  .galleries-and-descs {
+    padding-inline: 16px;
+    display: grid;
+    gap: 48px;
+  }
+
+  h2 {
+    margin: 8px 0 0;
+  }
+
+  h2.gallery-link-title {
+    font-family: var(--font-cormorant-garamond);
+  }
+
+  h1 {
+    font-family: var(--font-cormorant-garamond);
+  }
+
+  section.featured-work {
+    padding-inline: 16px;
+  }
+
+  @media (min-width: 900px) {
+    .heroImage {
+      aspect-ratio: 2.35 / 1;
+    }
+  }
+</style>

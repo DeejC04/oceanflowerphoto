@@ -48,7 +48,8 @@ Portfolio gallery site for Ocean Flower Photography (a photographer's business).
 
 ## Project conventions
 - Galleries: `src/pages/galleries/[gallery].astro`. The list of galleries is in its `getStaticPaths()`.
-- Photos: `src/assets/<gallery-slug>/`, named `01-description.jpg`. The number sets the order, and the name becomes the default alt text.
+- Photos: `src/assets/photos/gallery-images/<gallery-slug>/` for galleries, `src/assets/photos/home-showcase/` for the home page's featured work, named `01-description.jpg`. The number sets the order, and the name becomes the default alt text. `src/assets/photos/home/` holds the hero.
+- Photo grid and full-screen viewer: `src/components/PhotoGrid.astro`, used by the gallery pages and the home page. Its `folder` prop is a path under `src/assets/photos/`. One per page: the viewer script doesn't support more.
 - Styling: plain CSS in component `<style>` blocks. No Tailwind (for now).
 - Match the existing code style (single quotes).
 
