@@ -12,10 +12,10 @@ const homePage = true;
 const pageTitle = 'Ocean Flower Photography';
 
 const galleryLinks = [
-  { slug: 'weddings-engagements', name: 'Weddings & Engagements', image: weddingsImage },
-  { slug: 'bumps-babies', name: 'Bumps & Babies', image: bumpsImage },
-  { slug: 'children-families', name: 'Children & Families', image: childrenImage },
-  { slug: 'birthdays-cake-smash', name: 'Birthdays & Cake Smash', image: birthdaysImage },
+  { finalPathElement: 'weddings-engagements', name: 'Weddings & Engagements', image: weddingsImage },
+  { finalPathElement: 'bumps-babies', name: 'Bumps & Babies', image: bumpsImage },
+  { finalPathElement: 'children-families', name: 'Children & Families', image: childrenImage },
+  { finalPathElement: 'birthdays-cake-smash', name: 'Birthdays & Cake Smash', image: birthdaysImage },
 ];
 ---
 
@@ -31,9 +31,9 @@ const galleryLinks = [
   <section class="gallery-photo-links">
     <h2>Galleries</h2>
     <ul>
-      {galleryLinks.map(({ slug, name, image }) => (
+      {galleryLinks.map(({ finalPathElement, name, image }) => (
         <li>
-          <a href={`/galleries/${slug}`}>
+          <a href={`/galleries/${finalPathElement}`}>
             <Image src={image} alt="" />
             <h3>{name}</h3>
           </a>
@@ -55,20 +55,16 @@ const galleryLinks = [
   }
 
   .page-title {
-    padding-inline: 16px;
+    padding-inline: var(--page-padding);
     text-align: center;
   }
 
-  h1 {
-    font-family: var(--font-cormorant-garamond);
-  }
-
   section.featured-work {
-    padding-inline: 16px;
+    padding-inline: var(--page-padding);
   }
 
   .gallery-photo-links {
-    padding: 48px 16px;
+    padding: 48px var(--page-padding);
   }
 
   .gallery-photo-links ul {
@@ -96,7 +92,6 @@ const galleryLinks = [
 
   .gallery-photo-links h2,
   .gallery-photo-links h3 {
-    font-family: var(--font-cormorant-garamond);
     text-align: center;
   }
 
