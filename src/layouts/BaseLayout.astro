@@ -5,6 +5,7 @@ interface Props {
 }
 
 import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
 import { Font } from 'astro:assets';
 
 const { pageTitle, homePage } = Astro.props;
@@ -25,20 +26,59 @@ const { pageTitle, homePage } = Astro.props;
     <main class:list={{ homePage }}>
       <slot />
     </main>
+    <Footer />
   </body>
 </html>
 
-<style>
-  body {
-    font-family: var(--font-inter);
-    margin: 0;
+<style is:global>
+  :root {
+    --color-background: #fbfaf7;
+    --color-text: #24211d;
+    --color-border: #e2ddd2;
+    --page-padding: 20px;
+    --section-spacing: 80px;
   }
 
-  main.homePage {
-    padding: 0px;
+  @media (min-width: 700px) {
+    :root {
+      --page-padding: 40px;
+      --section-spacing: 104px;
+    }
+  }
+
+  @media (min-width: 1000px) {
+    :root {
+      --page-padding: 72px;
+      --section-spacing: 136px;
+    }
+  }
+
+  h1,
+  h2,
+  h3 {
+    font-family: var(--font-cormorant-garamond);
+    font-weight: 400;
+    line-height: 1.2;
+  }
+</style>
+
+<style>
+  body {
+    margin: 0;
+    background-color: var(--color-background);
+    color: var(--color-text);
+    font-family: var(--font-inter);
+    line-height: 1.65;
   }
 
   main {
-    padding: 16px;
+    max-width: 1500px;
+    margin-inline: auto;
+    padding: 16px var(--page-padding) var(--section-spacing);
+  }
+
+  main.homePage {
+    max-width: none;
+    padding: 0;
   }
 </style>

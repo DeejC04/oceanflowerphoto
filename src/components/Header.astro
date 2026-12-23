@@ -4,6 +4,13 @@ interface Props {
 }
 
 const { homePage } = Astro.props;
+
+const galleryLinks = [
+  { finalPathElement: 'weddings-engagements', name: 'Weddings & Engagements' },
+  { finalPathElement: 'bumps-babies', name: 'Bumps & Babies' },
+  { finalPathElement: 'children-families', name: 'Children & Families' },
+  { finalPathElement: 'birthdays-cake-smash', name: 'Birthdays & Cake Smash' },
+];
 ---
 <header class:list={{ homePage }}>
   <a href="/" class="home-link">Ocean Flower Photography</a>
@@ -11,29 +18,46 @@ const { homePage } = Astro.props;
     <ul class="nav-outer-list">
       <li class="galleries-item"><button class="galleries-button" type="button">Galleries</button>
         <ul class="galleries-inner-list">
-          <li><a href="/galleries/weddings-engagements" class="nav-link">Weddings & Engagements</a></li>
-          <li><a href="/galleries/bumps-babies" class="nav-link">Bumps & Babies</a></li>
-          <li><a href="/galleries/children-families" class="nav-link">Children & Families</a></li>
-          <li><a href="/galleries/birthdays-cake-smash" class="nav-link">Birthdays & Cake Smash</a></li>
+          {galleryLinks.map(({ finalPathElement, name }) => (
+            <li><a href={`/galleries/${finalPathElement}`}>{name}</a></li>
+          ))}
         </ul>
       </li>
-      <li><a href="/about" class="nav-link">About</a></li>
-      <li><a href="/pricing" class="nav-link">Pricing</a></li>
-      <li><a href="/contact" class="nav-link">Contact</a></li>
+      <li><a href="/about">About</a></li>
+      <li><a href="/pricing">Pricing</a></li>
+      <li><a href="/contact">Contact</a></li>
     </ul>
+
+    <details class="phone-menu">
+      <summary>Menu</summary>
+      <ul class="phone-list">
+        <li>
+          <details>
+            <summary>Galleries</summary>
+            <ul class="phone-galleries-list">
+              {galleryLinks.map(({ finalPathElement, name }) => (
+                <li><a href={`/galleries/${finalPathElement}`}>{name}</a></li>
+              ))}
+            </ul>
+          </details>
+        </li>
+        <li><a href="/about">About</a></li>
+        <li><a href="/pricing">Pricing</a></li>
+        <li><a href="/contact">Contact</a></li>
+      </ul>
+    </details>
   </nav>
 </header>
 
 <style>
   header {
+    position: relative;
     display: flex;
     justify-content: space-between;
     align-items: center;
-    padding-inline: 16px;
     max-width: 1500px;
     margin-inline: auto;
-    min-height: 64px;
-    padding-top: 24px;
+    padding: 20px var(--page-padding);
   }
 
   .homePage {
@@ -49,15 +73,15 @@ const { homePage } = Astro.props;
     color: inherit;
   }
 
-  .home-link {
-    font-family: var(--font-cormorant-garamond);
-    font-size: 32px;
+  nav a:hover {
+    text-decoration: underline;
+    text-underline-offset: 5px;
   }
 
-  .nav-link {
-    font-family: var(--font-inter);
-    font-size: 24px;
-    text-transform: uppercase;
+  .home-link {
+    font-family: var(--font-cormorant-garamond);
+    font-size: 22px;
+    line-height: 1.2;
   }
 
   ul {
@@ -66,19 +90,67 @@ const { homePage } = Astro.props;
     margin: 0;
   }
 
-  .nav-outer-list {
+  summary {
+    padding-block: 10px;
+    list-style: none;
+    cursor: pointer;
+  }
+
+  summary::-webkit-details-marker {
+    display: none;
+  }
+
+  .phone-menu > summary {
+    font-size: 14px;
+  }
+
+  .phone-list {
+    position: absolute;
+    top: 100%;
+    left: 0;
+    right: 0;
+    padding: 16px var(--page-padding) 24px;
+    background-color: var(--color-background);
+    color: var(--color-text);
+  }
+
+  .phone-list a {
+    display: block;
+    padding-block: 10px;
+  }
+
+  .phone-list summary {
     display: flex;
-    gap: 32px;
+    justify-content: space-between;
+  }
+
+  .phone-list summary::after {
+    content: '+';
+  }
+
+  .phone-list details[open] summary::after {
+    content: '−';
+  }
+
+  .phone-galleries-list {
+    padding: 0 0 8px 16px;
+  }
+
+  .nav-outer-list {
+    display: none;
+    gap: 36px;
+  }
+
+  .galleries-item {
+    position: relative;
   }
 
   .galleries-button {
-    text-transform: uppercase;
-    font-family: inherit;
-    font-size: 24px;
-    background: none;
-    border: none;
     padding: 0;
+    border: none;
+    background: none;
     color: inherit;
+    font: inherit;
     cursor: pointer;
   }
 
@@ -86,19 +158,38 @@ const { homePage } = Astro.props;
     display: none;
     position: absolute;
     top: 100%;
-    left: 0;
-    padding-top: 8px;
+    left: -20px;
+    padding: 14px 20px;
     white-space: nowrap;
-    background-color: white;
-    color: black;
+    background-color: var(--color-background);
+    color: var(--color-text);
   }
 
-  .galleries-item {
-    position: relative;
+  .galleries-inner-list a {
+    display: block;
+    padding-block: 6px;
   }
 
   .galleries-item:hover .galleries-inner-list,
   .galleries-item:focus-within .galleries-inner-list {
     display: block;
+  }
+
+  @media (min-width: 1000px) {
+    header {
+      padding-top: 32px;
+    }
+
+    .home-link {
+      font-size: 26px;
+    }
+
+    .phone-menu {
+      display: none;
+    }
+
+    .nav-outer-list {
+      display: flex;
+    }
   }
 </style>

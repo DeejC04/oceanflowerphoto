@@ -62,4 +62,4 @@ Portfolio gallery site for Ocean Flower Photography (a photographer's business).
 - Never write copy. Use `PLACEHOLDER` text.
 
 ## Gotchas
-- Header nav links are hand-written for now, so gallery slugs live in three places: the header, `getStaticPaths()` and `galleryLinks` in `src/pages/index.astro`. If you add or rename a gallery, update all three. We may later replace the hand-written links (for example, generating them from a shared gallery list). Don't make that change unless asked.
+- Gallery slugs live in three places: `galleryLinks` in `src/components/Header.astro` (used by both the full menu and the phone menu), `getStaticPaths()`, and `galleryLinks` in `src/pages/index.astro`. If you add or rename a gallery, update all three. We may later replace these with one shared gallery list. Don't make that change unless asked.
