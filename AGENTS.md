@@ -48,15 +48,18 @@ Portfolio gallery site for Ocean Flower Photography (a photographer's business).
 
 ## Project conventions
 - Galleries: `src/pages/galleries/[gallery].astro`. The list of galleries is in its `getStaticPaths()`.
-- Photos: `src/assets/photos/gallery-images/<gallery-slug>/` for galleries, `src/assets/photos/home-showcase/` for the home page's featured work, named `01-description.jpg`. The number sets the order, and the name becomes the default alt text. `src/assets/photos/home/` holds the hero.
+- Photos: `src/assets/photos/gallery-images/<gallery-slug>/` for galleries, `src/assets/photos/home-showcase/` for the home page's featured work, named `01-description.jpg`. The number sets the order, and the name becomes the default alt text. `src/assets/photos/home/` holds the hero, the About photo and the gallery link photos.
 - Photo grid and full-screen viewer: `src/components/PhotoGrid.astro`, used by the gallery pages and the home page. Its `folder` prop is a path under `src/assets/photos/`. One per page: the viewer script doesn't support more.
 - Styling: plain CSS in component `<style>` blocks. No Tailwind (for now).
 - Match the existing code style (single quotes).
 
 ## Design rules
 - No gradients, glassmorphism, emoji, icon feature cards or marketing words.
-- Fonts: chosen for now (Cormorant Garamond for the logo and headings, Inter for body text and nav); may still change. Colors: not chosen yet. Ask before picking or changing either; use system default colors until then.
+- Home page: the design is final (2026-12-22). Build it from "Home page design" in `spec.md`, which has the sizes and the mockup to match. Ask before changing the design.
+- Fonts: Cormorant Garamond for the logo and headings, Inter for body text and nav. Weight 400 only, so set `font-weight: 400` on headings.
+- Colors (chosen for now, may still change): page `#fbfaf7`, gallery band `#f0ebe1`, text `#24211d`, quieter text `#6d675e`, footer line `#e2ddd2`, white on the hero photo.
+- Ask before changing a font or color, or adding a new one.
 - Never write copy. Use `PLACEHOLDER` text.
 
 ## Gotchas
-- Header nav links are hand-written for now, so gallery slugs live in two places: the header and `getStaticPaths()`. If you add or rename a gallery, update both. We may later replace the hand-written links (for example, generating them from a shared gallery list). Don't make that change unless asked.
+- Header nav links are hand-written for now, so gallery slugs live in three places: the header, `getStaticPaths()` and `galleryLinks` in `src/pages/index.astro`. If you add or rename a gallery, update all three. We may later replace the hand-written links (for example, generating them from a shared gallery list). Don't make that change unless asked.
