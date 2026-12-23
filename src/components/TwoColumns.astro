@@ -1,0 +1,24 @@
+<div class="two-columns">
+  <slot />
+</div>
+
+<style>
+  .two-columns {
+    display: grid;
+    gap: 40px;
+  }
+
+  @media (min-width: 700px) {
+    .two-columns {
+      grid-template-columns: 1fr 1fr;
+      align-items: start;
+      gap: clamp(8px, 2.5vw, 32px);
+    }
+  }
+
+  @media (min-width: 1000px) {
+    .two-columns {
+      margin-top: 48px;
+    }
+  }
+</style>
