@@ -55,7 +55,7 @@ const galleryLinks = [
     display: flex;
     justify-content: space-between;
     align-items: center;
-    max-width: 1500px;
+    max-width: var(--content-width);
     margin-inline: auto;
     padding: 20px var(--page-padding);
   }
@@ -110,6 +110,7 @@ const galleryLinks = [
     left: 0;
     right: 0;
     padding: 16px var(--page-padding) 24px;
+    border-bottom: 1px solid var(--color-border);
     background-color: var(--color-background);
     color: var(--color-text);
   }
@@ -154,12 +155,23 @@ const galleryLinks = [
     cursor: pointer;
   }
 
+  .galleries-button::after {
+    margin-left: 6px;
+    content: '+';
+  }
+
+  .galleries-item:hover .galleries-button::after,
+  .galleries-item:focus-within .galleries-button::after {
+    content: '−';
+  }
+
   .galleries-inner-list {
     display: none;
     position: absolute;
     top: 100%;
     left: -20px;
     padding: 14px 20px;
+    border: 1px solid var(--color-border);
     white-space: nowrap;
     background-color: var(--color-background);
     color: var(--color-text);

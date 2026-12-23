@@ -1,12 +1,15 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
 import heroImage from '../assets/photos/home/hero-placeholder.jpg';
+import aboutImage from '../assets/photos/home/about-placeholder.jpg';
 import weddingsImage from '../assets/photos/home/weddings-engagements-placeholder.jpg';
 import bumpsImage from '../assets/photos/home/bumps-babies-placeholder.jpg';
 import childrenImage from '../assets/photos/home/children-families-placeholder.jpg';
 import birthdaysImage from '../assets/photos/home/birthdays-cake-smash-placeholder.jpg';
 import { Image } from 'astro:assets';
+import ContactLink from '../components/ContactLink.astro';
 import PhotoGrid from '../components/PhotoGrid.astro';
+import TwoColumns from '../components/TwoColumns.astro';
 
 const homePage = true;
 const pageTitle = 'Ocean Flower Photography';
@@ -20,15 +23,27 @@ const galleryLinks = [
 ---
 
 <BaseLayout pageTitle={pageTitle} homePage={homePage}>
-  <Image src={heroImage} class="heroImage" alt="Placeholder hero image" priority />
-  <div class="page-title">
-    <h1>Kristie Cabral</h1>
-    <p>PLACEHOLDER</p>
-  </div>
-  <section class="featured-work">
-    <PhotoGrid folder="home-showcase"/>
+  <section class="hero">
+    <Image src={heroImage} alt="PLACEHOLDER" priority />
+    <div class="hero-text">
+      <h1>Kristie Cabral</h1>
+      <p>PLACEHOLDER: one line about what Kristie photographs</p>
+    </div>
   </section>
-  <section class="gallery-photo-links">
+  <section class="featured-work">
+    <PhotoGrid folder="home-showcase" />
+  </section>
+  <section class="about">
+    <TwoColumns>
+      <Image src={aboutImage} alt="PLACEHOLDER" />
+      <div class="about-text">
+        <h2>PLACEHOLDER heading</h2>
+        <p>PLACEHOLDER: a few words from Kristie about herself and how she works, three or four short lines</p>
+        <a href="/about">About</a>
+      </div>
+    </TwoColumns>
+  </section>
+  <section class="galleries">
     <h2>Galleries</h2>
     <ul>
       {galleryLinks.map(({ finalPathElement, name, image }) => (
@@ -41,77 +56,204 @@ const galleryLinks = [
       ))}
     </ul>
   </section>
+  <section class="contact">
+    <p>PLACEHOLDER: closing line</p>
+    <ContactLink />
+  </section>
 </BaseLayout>
 
 <style>
-  .heroImage {
+  img {
+    display: block;
     width: 100%;
     height: auto;
-    aspect-ratio: 4 / 3;
-    max-height: 100vh;
-    display: block;
-    object-fit: cover;
-    object-position: 50% 25%;
   }
 
-  .page-title {
+  .hero {
+    display: grid;
+  }
+
+  .hero img,
+  .hero-text {
+    grid-area: 1 / 1;
+  }
+
+  .hero img {
+    aspect-ratio: 4 / 5;
+    object-fit: cover;
+    object-position: 42% 50%;
+  }
+
+  .hero-text {
+    display: grid;
+    place-content: center;
     padding-inline: var(--page-padding);
+    background-color: rgb(20 18 14 / 0.35);
+    color: white;
     text-align: center;
   }
 
-  section.featured-work {
-    padding-inline: var(--page-padding);
+  h1 {
+    margin: 0;
+    font-size: 56px;
+    line-height: 1;
   }
 
-  .gallery-photo-links {
-    padding: 48px var(--page-padding);
+  .hero-text p {
+    max-width: 34ch;
+    margin: 16px auto 0;
+    text-wrap: balance;
   }
 
-  .gallery-photo-links ul {
+  .featured-work {
+    padding: 56px var(--page-padding) 0;
+  }
+
+  .about {
+    max-width: var(--content-width);
+    margin-inline: auto;
+    padding: var(--section-spacing) var(--page-padding);
+  }
+
+  .about-text {
+    align-self: center;
+  }
+
+  h2 {
+    margin: 0;
+    font-size: 32px;
+  }
+
+  .about-text p {
+    max-width: 42ch;
+    margin: 16px 0 24px;
+    color: var(--color-text-muted);
+  }
+
+  .about-text a {
+    color: inherit;
+    text-underline-offset: 5px;
+  }
+
+  .galleries {
+    padding: 64px var(--page-padding);
+    background-color: var(--color-band);
+  }
+
+  .galleries h2 {
+    margin-bottom: 32px;
+    text-align: center;
+  }
+
+  .galleries ul {
     display: grid;
     grid-template-columns: repeat(2, 1fr);
-    gap: 24px clamp(8px, 2.5vw, 32px);
-    max-width: 1500px;
+    gap: 32px var(--photo-gap);
+    max-width: var(--content-width);
     margin: 0 auto;
     padding: 0;
     list-style: none;
   }
 
-  .gallery-photo-links a {
+  .galleries a {
     color: inherit;
     text-decoration: none;
   }
 
-  .gallery-photo-links img {
-    display: block;
-    width: 100%;
-    height: auto;
+  .galleries img {
     aspect-ratio: 3 / 4;
     object-fit: cover;
   }
 
-  .gallery-photo-links h2,
-  .gallery-photo-links h3 {
+  .galleries h3 {
+    margin: 12px 0 0;
+    font-size: 20px;
     text-align: center;
   }
 
-  .gallery-photo-links h2 {
-    margin: 0 0 16px;
+  .galleries a:hover h3 {
+    text-decoration: underline;
+    text-decoration-thickness: 1px;
+    text-underline-offset: 5px;
   }
 
-  .gallery-photo-links h3 {
-    margin: 8px 0 0;
+  .contact {
+    padding: var(--section-spacing) var(--page-padding);
+    text-align: center;
+  }
+
+  .contact p {
+    margin: 0 0 32px;
+    font-family: var(--font-cormorant-garamond);
+    font-size: 30px;
+    line-height: 1.25;
+    text-wrap: balance;
   }
 
   @media (min-width: 700px) {
-    .gallery-photo-links ul {
+    .hero img {
+      aspect-ratio: 3 / 2;
+      object-position: 50% 30%;
+    }
+
+    .featured-work {
+      padding-top: 72px;
+    }
+
+    .galleries {
+      padding-block: 80px;
+    }
+
+    .galleries ul {
       grid-template-columns: repeat(4, 1fr);
     }
   }
 
-  @media (min-width: 900px) {
-    .heroImage {
-      aspect-ratio: 2.35 / 1;
+  @media (min-width: 1000px) {
+    .hero img {
+      aspect-ratio: 2 / 1;
+      max-height: 92vh;
+      object-position: 50% 15%;
+    }
+
+    h1 {
+      font-size: clamp(72px, 7.2vw, 128px);
+    }
+
+    .hero-text p {
+      max-width: none;
+      margin-top: 24px;
+      font-size: 18px;
+    }
+
+    .featured-work {
+      padding-top: 96px;
+    }
+
+    .about-text h2 {
+      font-size: 48px;
+    }
+
+    .about-text p {
+      font-size: 18px;
+    }
+
+    .galleries {
+      padding-block: 112px;
+    }
+
+    .galleries h2 {
+      margin-bottom: 48px;
+      font-size: 40px;
+    }
+
+    .galleries h3 {
+      margin-top: 16px;
+      font-size: 24px;
+    }
+
+    .contact p {
+      font-size: 40px;
     }
   }
 </style>
