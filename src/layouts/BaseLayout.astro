@@ -34,6 +34,7 @@ const { pageTitle, homePage } = Astro.props;
   :root {
     --color-background: #fbfaf7;
     --color-text: #24211d;
+    --color-text-muted: #6d675e;
     --color-border: #e2ddd2;
     --page-padding: 20px;
     --section-spacing: 80px;
@@ -59,6 +60,16 @@ const { pageTitle, homePage } = Astro.props;
     font-family: var(--font-cormorant-garamond);
     font-weight: 400;
     line-height: 1.2;
+  }
+
+  h1 {
+    font-size: 32px;
+  }
+
+  @media (min-width: 1000px) {
+    h1 {
+      font-size: 48px;
+    }
   }
 </style>
 

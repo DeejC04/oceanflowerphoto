@@ -1,0 +1,43 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import aboutImage from '../assets/photos/home/about-placeholder.jpg';
+import { Image } from 'astro:assets';
+import ContactLink from '../components/ContactLink.astro';
+import TwoColumns from '../components/TwoColumns.astro';
+---
+
+<BaseLayout pageTitle="About">
+  <TwoColumns>
+    <Image src={aboutImage} alt="PLACEHOLDER" priority />
+    <div>
+      <h1>About</h1>
+      <p>PLACEHOLDER: first paragraph of the bio</p>
+      <p>PLACEHOLDER: second paragraph of the bio</p>
+      <ContactLink />
+    </div>
+  </TwoColumns>
+</BaseLayout>
+
+<style>
+  img {
+    display: block;
+    width: 100%;
+    height: auto;
+  }
+
+  h1 {
+    margin: 0 0 16px;
+  }
+
+  p {
+    max-width: 42ch;
+    margin: 0 0 24px;
+    color: var(--color-text-muted);
+  }
+
+  @media (min-width: 1000px) {
+    p {
+      font-size: 18px;
+    }
+  }
+</style>

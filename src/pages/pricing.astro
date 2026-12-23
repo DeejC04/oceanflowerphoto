@@ -1,0 +1,83 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import ContactLink from '../components/ContactLink.astro';
+import TwoColumns from '../components/TwoColumns.astro';
+
+const sessions = [
+  { name: 'PLACEHOLDER session 1', price: '$000', details: 'PLACEHOLDER: what is included' },
+  { name: 'PLACEHOLDER session 2', price: '$000', details: 'PLACEHOLDER: what is included' },
+  { name: 'PLACEHOLDER session 3', price: '$000', details: 'PLACEHOLDER: what is included' },
+  { name: 'PLACEHOLDER session 4', price: '$000', details: 'PLACEHOLDER: what is included' },
+];
+---
+
+<BaseLayout pageTitle="Pricing">
+  <TwoColumns>
+    <div>
+      <h1>Pricing</h1>
+      <p class="intro">PLACEHOLDER: one line about pricing</p>
+      <ContactLink />
+    </div>
+    <ul>
+      {sessions.map(({ name, price, details }) => (
+        <li>
+          <div class="session-heading">
+            <h2>{name}</h2>
+            <p>{price}</p>
+          </div>
+          <p class="details">{details}</p>
+        </li>
+      ))}
+    </ul>
+  </TwoColumns>
+</BaseLayout>
+
+<style>
+  h1 {
+    margin: 0 0 16px;
+  }
+
+  h2 {
+    margin: 0;
+    font-size: 22px;
+  }
+
+  p {
+    margin: 0;
+  }
+
+  .intro {
+    max-width: 42ch;
+    margin-bottom: 24px;
+    color: var(--color-text-muted);
+  }
+
+  ul {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  li {
+    padding-block: 24px;
+    border-top: 1px solid var(--color-border);
+  }
+
+  .session-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 16px;
+  }
+
+  .details {
+    margin-top: 8px;
+    color: var(--color-text-muted);
+  }
+
+  @media (min-width: 1000px) {
+    .intro {
+      font-size: 18px;
+    }
+  }
+</style>
