@@ -127,8 +127,8 @@ const imageInfo = await Promise.all(
 
   .photoGridWrapper {
     display: grid;
-    gap: clamp(8px, 2.5vw, 32px);
-    max-width: 1500px;
+    gap: var(--photo-gap);
+    max-width: var(--content-width);
     grid-template-columns: repeat(2, 1fr);
     margin-inline: auto;
   }
@@ -154,7 +154,8 @@ const imageInfo = await Promise.all(
   }
 
   dialog img {
-    max-width: 80vw;
+    max-width: calc(100vw - 2 * var(--page-padding));
+    max-height: calc(100vh - 144px);
   }
 
   dialog {
@@ -165,16 +166,37 @@ const imageInfo = await Promise.all(
     width: 100%;
     height: 100%;
     padding: 0;
+    background-color: var(--color-background);
+    color: var(--color-text);
+  }
+
+  dialog button {
+    width: 48px;
+    height: 48px;
+    padding: 0;
+    border: none;
+    background: none;
+    color: inherit;
+    font-family: inherit;
+    font-size: 32px;
+    line-height: 1;
+    cursor: pointer;
   }
 
   dialog .closeButton {
     position: absolute;
-    top: 48px;
-    right: 48px;
-    background: none;
-    border: none;
-    font-size: 64px;
-    cursor: pointer;
+    top: 12px;
+    right: var(--page-padding);
+  }
+
+  #buttonContainer {
+    position: absolute;
+    bottom: 12px;
+    left: 0;
+    right: 0;
+    display: flex;
+    justify-content: center;
+    gap: 32px;
   }
 
   .dialogItemContainer {
@@ -199,10 +221,6 @@ const imageInfo = await Promise.all(
 
     .photoGridWrapper .portrait {
       aspect-ratio: 2 / 3;
-    }
-
-    dialog img {
-      max-height: 80vh;
     }
   }
 </style>
