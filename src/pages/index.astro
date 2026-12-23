@@ -1,8 +1,122 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
-const pageTitle = 'Home Page';
+import heroImage from '../assets/photos/home/hero-placeholder.jpg';
+import weddingsImage from '../assets/photos/home/weddings-engagements-placeholder.jpg';
+import bumpsImage from '../assets/photos/home/bumps-babies-placeholder.jpg';
+import childrenImage from '../assets/photos/home/children-families-placeholder.jpg';
+import birthdaysImage from '../assets/photos/home/birthdays-cake-smash-placeholder.jpg';
+import { Image } from 'astro:assets';
+import PhotoGrid from '../components/PhotoGrid.astro';
+
+const homePage = true;
+const pageTitle = 'Ocean Flower Photography';
+
+const galleryLinks = [
+  { slug: 'weddings-engagements', name: 'Weddings & Engagements', image: weddingsImage },
+  { slug: 'bumps-babies', name: 'Bumps & Babies', image: bumpsImage },
+  { slug: 'children-families', name: 'Children & Families', image: childrenImage },
+  { slug: 'birthdays-cake-smash', name: 'Birthdays & Cake Smash', image: birthdaysImage },
+];
 ---
 
-<BaseLayout pageTitle={pageTitle}>
-
+<BaseLayout pageTitle={pageTitle} homePage={homePage}>
+  <Image src={heroImage} class="heroImage" alt="Placeholder hero image" priority />
+  <div class="page-title">
+    <h1>Kristie Cabral</h1>
+    <p>PLACEHOLDER</p>
+  </div>
+  <section class="featured-work">
+    <PhotoGrid folder="home-showcase"/>
+  </section>
+  <section class="gallery-photo-links">
+    <h2>Galleries</h2>
+    <ul>
+      {galleryLinks.map(({ slug, name, image }) => (
+        <li>
+          <a href={`/galleries/${slug}`}>
+            <Image src={image} alt="" />
+            <h3>{name}</h3>
+          </a>
+        </li>
+      ))}
+    </ul>
+  </section>
 </BaseLayout>
+
+<style>
+  .heroImage {
+    width: 100%;
+    height: auto;
+    aspect-ratio: 4 / 3;
+    max-height: 100vh;
+    display: block;
+    object-fit: cover;
+    object-position: 50% 25%;
+  }
+
+  .page-title {
+    padding-inline: 16px;
+    text-align: center;
+  }
+
+  h1 {
+    font-family: var(--font-cormorant-garamond);
+  }
+
+  section.featured-work {
+    padding-inline: 16px;
+  }
+
+  .gallery-photo-links {
+    padding: 48px 16px;
+  }
+
+  .gallery-photo-links ul {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 24px clamp(8px, 2.5vw, 32px);
+    max-width: 1500px;
+    margin: 0 auto;
+    padding: 0;
+    list-style: none;
+  }
+
+  .gallery-photo-links a {
+    color: inherit;
+    text-decoration: none;
+  }
+
+  .gallery-photo-links img {
+    display: block;
+    width: 100%;
+    height: auto;
+    aspect-ratio: 3 / 4;
+    object-fit: cover;
+  }
+
+  .gallery-photo-links h2,
+  .gallery-photo-links h3 {
+    font-family: var(--font-cormorant-garamond);
+    text-align: center;
+  }
+
+  .gallery-photo-links h2 {
+    margin: 0 0 16px;
+  }
+
+  .gallery-photo-links h3 {
+    margin: 8px 0 0;
+  }
+
+  @media (min-width: 700px) {
+    .gallery-photo-links ul {
+      grid-template-columns: repeat(4, 1fr);
+    }
+  }
+
+  @media (min-width: 900px) {
+    .heroImage {
+      aspect-ratio: 2.35 / 1;
+    }
+  }
+</style>

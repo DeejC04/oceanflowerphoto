@@ -1,7 +1,13 @@
 ---
+interface Props {
+  pageTitle: string;
+  homePage?: boolean;
+}
+
 import Header from '../components/Header.astro';
-const { pageTitle } = Astro.props;
 import { Font } from 'astro:assets';
+
+const { pageTitle, homePage } = Astro.props;
 ---
 
 <html lang="en">
@@ -15,13 +21,24 @@ import { Font } from 'astro:assets';
     <Font cssVariable="--font-inter" />
   </head>
   <body>
-    <Header />
-    <slot />
+    <Header homePage={homePage} />
+    <main class:list={{ homePage }}>
+      <slot />
+    </main>
   </body>
 </html>
 
 <style>
   body {
     font-family: var(--font-inter);
+    margin: 0;
+  }
+
+  main.homePage {
+    padding: 0px;
+  }
+
+  main {
+    padding: 16px;
   }
 </style>
